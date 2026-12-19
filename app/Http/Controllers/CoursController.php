@@ -23,6 +23,17 @@ class CoursController extends Controller
             'jour' => 'required|string|max:20',
             'heure_debut' => 'required|date_format:H:i',
             'heure_fin' => 'required|date_format:H:i',
+        ], [
+            'required' => 'Le champ :attribute est obligatoire.',
+            'max' => 'Le champ :attribute ne doit pas dépasser :max caractères.',
+            'date_format' => 'Le champ :attribute doit être une heure valide (HH:MM).',
+        ], [
+            'matiere' => 'matière',
+            'enseignant' => 'enseignant',
+            'salle' => 'salle',
+            'jour' => 'jour',
+            'heure_debut' => 'heure de début',
+            'heure_fin' => 'heure de fin',
         ]);
 
         Cours::create($data);
