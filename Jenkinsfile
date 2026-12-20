@@ -3,13 +3,15 @@ pipeline {
 
     stages {
 
-        stage('Checkout') {
+        // Étape 1 : récupération du code depuis GitHub (branche laravel)
+        stage('Récupération du code') {
             steps {
                 checkout scm
             }
         }
 
-        stage('Install Dependencies') {
+        // Étape 2 : installation des dépendances et préparation de la configuration
+        stage('Installation des dépendances') {
             steps {
                 sh 'composer install --no-interaction --prefer-dist'
                 sh 'cp -n .env.example .env'
@@ -17,17 +19,20 @@ pipeline {
             }
         }
 
-        stage('Tests Unitaires') {
+        // Étape 3 : tests unitaires + mesure de la couverture de code
+        stage('Tests unitaires') {
             steps {
                 sh './vendor/bin/phpunit --coverage-clover coverage.xml --log-junit junit.xml'
             }
             post {
                 always {
+                    // Publie les résultats des tests dans Jenkins
                     junit 'junit.xml'
                 }
             }
         }
 
+        // Étape 4 : envoi du code et des rapports à SonarQube pour analyse
         stage('Analyse SonarQube') {
             steps {
                 withSonarQubeEnv('SonarQube') {
@@ -38,13 +43,16 @@ pipeline {
             }
         }
 
+        // Étape 5 : attente du verdict de SonarQube (reçu par webhook)
+        // Si le code est refusé, le pipeline s'arrête ici
         stage('Quality Gate') {
             steps {
                 waitForQualityGate abortPipeline: true
             }
         }
 
-        stage('Archiver Artefact') {
+        // Étape 6 : création de l'archive et dépôt dans Nexus (version = numéro du build)
+        stage('Archivage de l\'artefact') {
             steps {
                 sh 'zip -r tdsi-edt-${BUILD_NUMBER}.zip . -x "vendor/*" ".git/*" ".env" "storage/logs/*" ".scannerwork/*" "*.zip" "coverage.xml" "junit.xml"'
                 nexusArtifactUploader(
@@ -66,6 +74,7 @@ pipeline {
         }
     }
 
+    // Messages affichés à la fin du build
     post {
         success {
             echo 'Pipeline terminé avec succès'
