@@ -72,6 +72,16 @@ pipeline {
                 )
             }
         }
+
+        // Étape 7 : déploiement continu (CD)
+        // Construit l'image de l'application, remplace l'ancien conteneur par le nouveau
+        stage('Déploiement') {
+            steps {
+                sh 'docker build -t tdsi-edt:${BUILD_NUMBER} .'
+                sh 'docker rm -f tdsi-app || true'
+                sh 'docker run -d --name tdsi-app --network cicd_cicd-network --restart unless-stopped tdsi-edt:${BUILD_NUMBER}'
+            }
+        }
     }
 
     // Messages affichés à la fin du build

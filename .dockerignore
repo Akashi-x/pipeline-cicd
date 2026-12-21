@@ -1,0 +1,11 @@
+.git
+vendor
+node_modules
+.env
+bootstrap/cache/*.php
+storage/logs/*
+database/database.sqlite
+coverage.xml
+junit.xml
+.scannerwork
+*.zip
