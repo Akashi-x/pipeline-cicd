@@ -75,7 +75,7 @@
     @endphp
 
     <header>
-        <h1>Emploi du temps TDSI</h1>
+        <h1>Emploi du temps TDSI - version 2</h1>
         <p>Gestion simple des cours de l'école</p>
     </header>
 
