@@ -84,13 +84,12 @@ pipeline {
         }
     }
 
-    // Messages affichés à la fin du build
     post {
         success {
-            echo 'Pipeline terminé avec succès'
+            slackSend botUser: true, tokenCredentialId: 'slack-token', channel: '#jenkins', color: 'good', message: "Build ${env.BUILD_NUMBER} réussi : application déployée"
         }
         failure {
-            echo 'Pipeline échoué'
+            slackSend botUser: true, tokenCredentialId: 'slack-token', channel: '#jenkins', color: 'danger', message: "Build ${env.BUILD_NUMBER} échoué : ${env.BUILD_URL}"
         }
     }
 }
